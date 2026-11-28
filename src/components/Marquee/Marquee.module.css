@@ -1,0 +1,56 @@
+.marqueeTrack {
+  position: relative;
+  overflow: hidden;
+  padding: 1.5rem 0;
+  background: var(--clr-bg-subtle);
+  border-top: 1px solid var(--clr-border);
+  border-bottom: 1px solid var(--clr-border);
+  display: flex;
+  user-select: none;
+}
+
+.marqueeContent {
+  display: flex;
+  align-items: center;
+  gap: 3.5rem;
+  width: max-content;
+  animation: marqueeScroll 35s linear infinite;
+}
+
+.marqueeTrack:hover .marqueeContent {
+  animation-play-state: paused;
+}
+
+.honorItem {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  white-space: nowrap;
+}
+
+.honorStar {
+  color: var(--clr-gold);
+  font-size: 0.85rem;
+}
+
+.honorText {
+  font-family: var(--ff-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  color: var(--clr-text-muted);
+  transition: color 0.3s ease;
+}
+
+.honorItem:hover .honorText {
+  color: #fff;
+}
+
+@keyframes marqueeScroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}

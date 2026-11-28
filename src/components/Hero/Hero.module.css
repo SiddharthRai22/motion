@@ -1,0 +1,251 @@
+.heroSection {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 10rem 4rem 4rem;
+  background-color: var(--clr-bg);
+  overflow: hidden;
+}
+
+/* ── Ambient Background Lighting ─────────────────────────── */
+.ambientBurgundy {
+  position: absolute;
+  top: -15%;
+  right: -5%;
+  width: 65vw;
+  height: 65vw;
+  max-width: 900px;
+  max-height: 900px;
+  background: radial-gradient(circle at center, var(--clr-burgundy-glow) 0%, transparent 70%);
+  pointer-events: none;
+  filter: blur(60px);
+}
+
+.ambientGold {
+  position: absolute;
+  bottom: 10%;
+  left: -10%;
+  width: 50vw;
+  height: 50vw;
+  max-width: 700px;
+  max-height: 700px;
+  background: radial-gradient(circle at center, var(--clr-gold-glow) 0%, transparent 65%);
+  pointer-events: none;
+  filter: blur(80px);
+}
+
+/* ── Hero Content ─────────────────────────────────────────── */
+.heroContent {
+  position: relative;
+  z-index: 2;
+  max-width: 1400px;
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.titleWrap {
+  margin-top: 0.5rem;
+}
+
+.heroTitle {
+  font-family: var(--ff-heading);
+  font-size: clamp(2.75rem, 6.5vw, 6.5rem);
+  font-weight: 800;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  color: var(--clr-text-white);
+  text-transform: uppercase;
+  display: flex;
+  flex-direction: column;
+}
+
+.displaySerif {
+  font-family: var(--ff-display);
+  font-weight: 400;
+  font-style: italic;
+  text-transform: lowercase;
+  color: var(--clr-gold-light);
+  margin-right: 0.3em;
+}
+
+.accentGold {
+  font-style: normal;
+  color: var(--clr-gold);
+  background: linear-gradient(135deg, #fff 20%, var(--clr-gold) 60%, var(--clr-gold-light) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.heroSubtitle {
+  max-width: 650px;
+  font-family: var(--ff-sans);
+  font-size: 1.1rem;
+  font-weight: 300;
+  line-height: 1.8;
+  color: var(--clr-text-muted);
+}
+
+/* ── Action Buttons ───────────────────────────────────────── */
+.actionGroup {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+
+.primaryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 2.4rem;
+  background: var(--clr-gold);
+  border: 1px solid var(--clr-gold);
+  border-radius: 4px;
+  font-family: var(--ff-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: #060606;
+  transition: all 0.35s var(--ease-smooth);
+}
+
+.primaryBtn:hover {
+  background: transparent;
+  color: var(--clr-gold);
+  box-shadow: 0 0 30px rgba(212, 175, 55, 0.25);
+}
+
+.btnArrow {
+  font-size: 1rem;
+  line-height: 1;
+  transition: transform 0.3s ease;
+}
+
+.primaryBtn:hover .btnArrow {
+  transform: translateY(3px);
+}
+
+.secondaryBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1.1rem 2.2rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--clr-border);
+  border-radius: 4px;
+  font-family: var(--ff-heading);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--clr-text);
+  transition: all 0.35s var(--ease-smooth);
+}
+
+.secondaryBtn:hover {
+  border-color: var(--clr-text);
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.secondaryBtn:hover .btnArrow {
+  transform: translateX(4px);
+}
+
+/* ── Hero Bottom Bar ──────────────────────────────────────── */
+.heroFooter {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  padding-top: 4rem;
+  border-top: 1px solid var(--clr-border);
+  margin-top: 5rem;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+/* World Clocks */
+.worldClocks {
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+}
+
+.clockItem {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.clockCity {
+  font-family: var(--ff-heading);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--clr-text-dim);
+}
+
+.clockTime {
+  font-family: var(--ff-sans);
+  font-size: 0.95rem;
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  color: var(--clr-gold-light);
+}
+
+.clockDivider {
+  width: 1px;
+  height: 24px;
+  background: var(--clr-border);
+}
+
+/* Metrics */
+.metricsGroup {
+  display: flex;
+  align-items: center;
+  gap: 3.5rem;
+}
+
+.metric {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.metricNumber {
+  font-family: var(--ff-heading);
+  font-size: 2.2rem;
+  font-weight: 700;
+  color: var(--clr-text-white);
+  line-height: 1;
+}
+
+.metricLabel {
+  font-family: var(--ff-heading);
+  font-size: 0.58rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--clr-text-dim);
+}
+
+/* ── Responsive ───────────────────────────────────────────── */
+@media (max-width: 900px) {
+  .heroSection {
+    padding: 8rem 1.5rem 3rem;
+  }
+  .heroTitle {
+    font-size: clamp(2.2rem, 9vw, 4rem);
+  }
+  .heroFooter {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 2.5rem;
+  }
+  .metricsGroup {
+    gap: 2rem;
+  }
+}

@@ -1,0 +1,134 @@
+/* ============================================================
+   AWARD-WINNING LUXURY DESIGN SYSTEM
+   ============================================================ */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --clr-bg:            #060606;
+  --clr-bg-subtle:     #0c0c0d;
+  --clr-surface:       #121214;
+  --clr-surface-elev:  #18181c;
+  --clr-border:        rgba(255, 255, 255, 0.08);
+  --clr-border-subtle: rgba(255, 255, 255, 0.04);
+  --clr-border-focus:  rgba(212, 175, 55, 0.5);
+
+  --clr-text-white:    #fdfdfd;
+  --clr-text:          #f0eee9;
+  --clr-text-muted:    rgba(240, 238, 233, 0.6);
+  --clr-text-dim:      rgba(240, 238, 233, 0.32);
+
+  --clr-gold:          #d4af37;
+  --clr-gold-light:    #f3e5ab;
+  --clr-gold-glow:     rgba(212, 175, 55, 0.15);
+  --clr-burgundy:      #681e2e;
+  --clr-burgundy-glow: rgba(104, 30, 46, 0.25);
+
+  --ff-display: 'Cormorant Garamond', Georgia, serif;
+  --ff-heading: 'Syne', -apple-system, sans-serif;
+  --ff-sans:    'Inter', system-ui, -apple-system, sans-serif;
+
+  --ease-expo:    cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-smooth:  cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+
+html {
+  font-size: 16px;
+  background-color: var(--clr-bg);
+  color: var(--clr-text);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: auto; /* Let GSAP handle scroll pacing */
+}
+
+body {
+  background-color: var(--clr-bg);
+  color: var(--clr-text);
+  font-family: var(--ff-sans);
+  font-weight: 300;
+  overflow-x: hidden;
+  line-height: 1.6;
+  min-height: 100vh;
+}
+
+/* Subtle cinematic noise overlay */
+body::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+}
+
+/* Ultra-thin luxury scrollbar */
+::-webkit-scrollbar {
+  width: 4px;
+}
+::-webkit-scrollbar-track {
+  background: var(--clr-bg);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.35);
+  border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--clr-gold);
+}
+
+/* Text Selection */
+::selection {
+  background: var(--clr-gold-glow);
+  color: var(--clr-gold-light);
+}
+
+/* Reset image & links */
+img, svg {
+  display: block;
+  max-width: 100%;
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+/* Universal section badge */
+.badge-gold {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.4rem 0.9rem;
+  background: var(--clr-gold-glow);
+  border: 1px solid rgba(212, 175, 55, 0.25);
+  border-radius: 100px;
+  font-family: var(--ff-heading);
+  font-size: 0.65rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--clr-gold-light);
+}
+.badge-dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  background: var(--clr-gold);
+  box-shadow: 0 0 8px var(--clr-gold);
+  animation: pulse-dot 2s infinite ease-in-out;
+}
+@keyframes pulse-dot {
+  0%, 100% { opacity: 0.4; transform: scale(0.9); }
+  50% { opacity: 1; transform: scale(1.2); }
+}

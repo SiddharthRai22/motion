@@ -1,0 +1,160 @@
+.footer {
+  background: #040405;
+  border-top: 1px solid var(--clr-border);
+  padding: 8rem 4rem 3rem;
+  position: relative;
+  z-index: 2;
+}
+
+.footerInner {
+  max-width: 1400px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 5rem;
+}
+
+/* ── Top Brand Monolith ───────────────────────────────────── */
+.brandRow {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--clr-border);
+  padding-bottom: 3rem;
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.brandGiant {
+  font-family: var(--ff-heading);
+  font-size: clamp(3rem, 12vw, 11rem);
+  font-weight: 900;
+  letter-spacing: -0.04em;
+  color: rgba(255, 255, 255, 0.08);
+  line-height: 0.8;
+  user-select: none;
+  transition: color 0.5s ease;
+}
+
+.brandRow:hover .brandGiant {
+  color: rgba(212, 175, 55, 0.12);
+}
+
+.backToTopBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.85rem 1.6rem;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--clr-border);
+  border-radius: 100px;
+  font-family: var(--ff-heading);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--clr-gold);
+  transition: all 0.3s ease;
+}
+
+.backToTopBtn:hover {
+  background: var(--clr-gold);
+  color: #060606;
+  border-color: var(--clr-gold);
+}
+
+.topArrow {
+  font-size: 0.95rem;
+  line-height: 1;
+}
+
+/* ── Middle Directory Grid ────────────────────────────────── */
+.directoryGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 3rem;
+}
+
+.dirCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.colHeader {
+  font-family: var(--ff-heading);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.25em;
+  color: var(--clr-gold);
+  margin-bottom: 0.5rem;
+}
+
+.dirLink, .dirText {
+  font-family: var(--ff-sans);
+  font-size: 0.85rem;
+  font-weight: 300;
+  color: var(--clr-text-muted);
+  transition: color 0.3s ease;
+}
+
+.dirLink:hover {
+  color: #fff;
+}
+
+/* ── Bottom Bar ───────────────────────────────────────────── */
+.bottomBar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 2rem;
+  border-top: 1px solid var(--clr-border-subtle);
+  gap: 2rem;
+  flex-wrap: wrap;
+}
+
+.legalLinks {
+  display: flex;
+  align-items: center;
+  gap: 2rem;
+  font-family: var(--ff-sans);
+  font-size: 0.7rem;
+  color: var(--clr-text-dim);
+  flex-wrap: wrap;
+}
+
+.legalLink {
+  transition: color 0.3s ease;
+}
+
+.legalLink:hover {
+  color: var(--clr-gold);
+}
+
+.craftedBadge {
+  font-family: var(--ff-heading);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.2em;
+  color: var(--clr-text-dim);
+}
+
+/* ── Responsive Queries ───────────────────────────────────── */
+@media (max-width: 1024px) {
+  .directoryGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .footer {
+    padding: 5rem 1.5rem 2rem;
+  }
+  .directoryGrid {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+  }
+  .bottomBar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}

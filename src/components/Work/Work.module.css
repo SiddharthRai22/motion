@@ -1,0 +1,285 @@
+.workSection {
+  padding: 8rem 4rem;
+  background: var(--clr-bg);
+  position: relative;
+  z-index: 2;
+}
+
+/* ── Section Header ───────────────────────────────────────── */
+.header {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 5rem;
+  gap: 3rem;
+  flex-wrap: wrap;
+}
+
+.headerLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.sectionTitle {
+  font-family: var(--ff-heading);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: #fff;
+  text-transform: uppercase;
+  line-height: 1.1;
+}
+
+.goldTitle {
+  font-family: var(--ff-display);
+  font-style: italic;
+  font-weight: 400;
+  text-transform: capitalize;
+  color: var(--clr-gold-light);
+}
+
+/* ── Filter Buttons ───────────────────────────────────────── */
+.filters {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.filterBtn {
+  padding: 0.55rem 1.1rem;
+  background: rgba(255, 255, 255, 0.03);
+  border: 1px solid var(--clr-border);
+  border-radius: 100px;
+  font-family: var(--ff-heading);
+  font-size: 0.62rem;
+  font-weight: 600;
+  letter-spacing: 0.15em;
+  color: var(--clr-text-muted);
+  transition: all 0.3s ease;
+}
+
+.filterBtn:hover {
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+.filterBtnActive {
+  background: var(--clr-gold);
+  border-color: var(--clr-gold);
+  color: #060606;
+}
+
+/* ── Projects Grid ────────────────────────────────────────── */
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 2.5rem;
+}
+
+.card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+  cursor: pointer;
+  group: true;
+}
+
+/* ── Visual Artboard Container ────────────────────────────── */
+.visualContainer {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  border-radius: 6px;
+  overflow: hidden;
+  border: 1px solid var(--clr-border);
+  transition: all 0.5s var(--ease-smooth);
+}
+
+.card:hover .visualContainer {
+  border-color: rgba(212, 175, 55, 0.4);
+  box-shadow: 0 20px 40px rgba(0, 0, 0, 0.6);
+  transform: translateY(-4px);
+}
+
+.radialGlow {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  transition: opacity 0.5s ease;
+}
+
+.cardWatermark {
+  position: absolute;
+  right: 1.5rem;
+  bottom: 0;
+  font-family: var(--ff-heading);
+  font-size: 8rem;
+  font-weight: 900;
+  line-height: 0.8;
+  color: rgba(255, 255, 255, 0.03);
+  pointer-events: none;
+  user-select: none;
+}
+
+.cardTopMeta {
+  position: absolute;
+  top: 1.5rem;
+  left: 1.5rem;
+  right: 1.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 2;
+}
+
+.clientLabel {
+  font-family: var(--ff-heading);
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  color: var(--clr-gold-light);
+}
+
+.yearLabel {
+  font-family: var(--ff-sans);
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--clr-text-dim);
+}
+
+.hologramWrap {
+  position: absolute;
+  bottom: 2rem;
+  left: 2rem;
+  right: 2rem;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.hologramCategory {
+  font-family: var(--ff-heading);
+  font-size: 0.6rem;
+  font-weight: 600;
+  letter-spacing: 0.25em;
+  color: var(--clr-text-muted);
+}
+
+.hologramTitle {
+  font-family: var(--ff-heading);
+  font-size: 1.6rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  color: #fff;
+  text-transform: uppercase;
+}
+
+/* ── Hover Trigger Overlay ────────────────────────────────── */
+.hoverOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(6, 6, 6, 0.7);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.4s var(--ease-smooth);
+  z-index: 5;
+}
+
+.card:hover .hoverOverlay {
+  opacity: 1;
+}
+
+.hoverButton {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.9rem 1.8rem;
+  background: var(--clr-gold);
+  border-radius: 100px;
+  font-family: var(--ff-heading);
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.15em;
+  color: #060606;
+  box-shadow: 0 0 25px rgba(212, 175, 55, 0.4);
+  transform: translateY(10px);
+  transition: transform 0.4s var(--ease-smooth);
+}
+
+.card:hover .hoverButton {
+  transform: translateY(0);
+}
+
+.hoverArrow {
+  font-size: 1rem;
+}
+
+/* ── Project Details Bottom Bar ───────────────────────────── */
+.cardInfo {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.infoTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.projectHeading {
+  font-family: var(--ff-heading);
+  font-size: 1.15rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #fff;
+}
+
+.tagGroup {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.deliverableTag {
+  font-family: var(--ff-sans);
+  font-size: 0.65rem;
+  padding: 0.25rem 0.6rem;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--clr-border);
+  border-radius: 4px;
+  color: var(--clr-text-muted);
+}
+
+.projectSummary {
+  font-family: var(--ff-sans);
+  font-size: 0.9rem;
+  font-weight: 300;
+  line-height: 1.7;
+  color: var(--clr-text-dim);
+}
+
+/* ── Responsive Queries ───────────────────────────────────── */
+@media (max-width: 1024px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 768px) {
+  .workSection {
+    padding: 6rem 1.5rem;
+  }
+  .header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
