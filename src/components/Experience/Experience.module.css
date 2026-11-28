@@ -1,0 +1,218 @@
+.expSection {
+  padding: 7.5rem 3rem;
+  background: var(--clr-bg);
+}
+
+.expInner {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 0.82fr 1.18fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+/* Portrait Column */
+.portraitCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.portraitFrame {
+  aspect-ratio: 3 / 4;
+  border-radius: 12px;
+  overflow: hidden;
+  border: 1px solid var(--clr-border);
+  background: var(--clr-bg-subtle);
+}
+
+.portraitImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.portraitFallback {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--ff-display);
+  font-size: 1.5rem;
+  color: var(--clr-ink-muted);
+}
+
+.portraitCaption {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.captionName {
+  font-family: var(--ff-heading);
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--clr-ink);
+}
+
+.captionRole {
+  font-family: var(--ff-sans);
+  font-size: 0.82rem;
+  color: var(--clr-ink-muted);
+}
+
+/* Story Column */
+.storyCol {
+  display: flex;
+  flex-direction: column;
+  gap: 1.75rem;
+}
+
+.expTitle {
+  font-family: var(--ff-heading);
+  font-size: clamp(2.1rem, 3.6vw, 3.35rem);
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  color: var(--clr-ink);
+  text-wrap: balance;
+}
+
+.titleItalic {
+  font-family: var(--ff-display);
+  font-style: italic;
+  font-weight: 600;
+  font-size: 1.12em;
+  color: var(--clr-coral);
+}
+
+.expLead {
+  font-family: var(--ff-sans);
+  font-size: 1.05rem;
+  line-height: 1.75;
+  color: var(--clr-ink-muted);
+  max-width: 56ch;
+}
+
+.quoteBlock {
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--clr-border);
+  border-bottom: 1px solid var(--clr-border);
+}
+
+.quoteText {
+  font-family: var(--ff-display);
+  font-size: 1.48rem;
+  font-style: italic;
+  font-weight: 500;
+  line-height: 1.45;
+  color: var(--clr-ink);
+  max-width: 48ch;
+}
+
+/* Milestones */
+.milestonesWrap {
+  display: flex;
+  flex-direction: column;
+  gap: 0.9rem;
+  margin-top: 0.5rem;
+}
+
+.milestonesHeading {
+  font-family: var(--ff-sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--clr-ink-dim);
+}
+
+.milestonesList {
+  display: flex;
+  flex-direction: column;
+  border-top: 1px solid var(--clr-border);
+}
+
+.milestoneItem {
+  border-bottom: 1px solid var(--clr-border);
+  transition: background-color 0.18s var(--ease-expo);
+}
+
+.milestoneActive {
+  background: var(--clr-surface);
+}
+
+.milestoneTrigger {
+  width: 100%;
+  min-height: 54px;
+  padding: 1rem 0.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  text-align: left;
+}
+
+.milestoneLeft {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.yearDot {
+  width: 9px;
+  height: 9px;
+  border-radius: 2px;
+  flex-shrink: 0;
+}
+
+.milestoneYear {
+  font-family: var(--ff-mono);
+  font-size: 0.86rem;
+  font-weight: 500;
+  color: var(--clr-ink-dim);
+}
+
+.milestoneTitle {
+  font-family: var(--ff-heading);
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: var(--clr-ink);
+}
+
+.milestoneToggle {
+  font-family: var(--ff-mono);
+  font-size: 1.1rem;
+  color: var(--clr-ink-muted);
+  flex-shrink: 0;
+}
+
+.milestoneDetail {
+  padding: 0 0.75rem 1.25rem 2.35rem;
+  font-family: var(--ff-sans);
+  font-size: 0.94rem;
+  line-height: 1.65;
+  color: var(--clr-ink-muted);
+  max-width: 56ch;
+}
+
+@media (max-width: 1024px) {
+  .expInner {
+    grid-template-columns: 1fr;
+    gap: 3rem;
+  }
+  .portraitFrame {
+    max-width: 480px;
+  }
+}
+
+@media (max-width: 768px) {
+  .expSection {
+    padding: 5rem 1.25rem;
+  }
+}

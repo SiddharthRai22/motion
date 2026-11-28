@@ -1,7 +1,7 @@
 .marqueeTrack {
   position: relative;
   overflow: hidden;
-  padding: 1.5rem 0;
+  padding: 1.15rem 0;
   background: var(--clr-bg-subtle);
   border-top: 1px solid var(--clr-border);
   border-bottom: 1px solid var(--clr-border);
@@ -12,9 +12,9 @@
 .marqueeContent {
   display: flex;
   align-items: center;
-  gap: 3.5rem;
+  gap: 2.5rem;
   width: max-content;
-  animation: marqueeScroll 35s linear infinite;
+  animation: marqueeScroll 36s linear infinite;
 }
 
 .marqueeTrack:hover .marqueeContent {
@@ -24,26 +24,29 @@
 .honorItem {
   display: flex;
   align-items: center;
-  gap: 1.25rem;
+  gap: 2.5rem;
   white-space: nowrap;
 }
 
-.honorStar {
-  color: var(--clr-gold);
-  font-size: 0.85rem;
+.honorSep {
+  color: var(--clr-coral);
+  font-size: 1.1rem;
+  font-weight: 700;
+  line-height: 1;
 }
 
 .honorText {
-  font-family: var(--ff-heading);
-  font-size: 0.72rem;
-  font-weight: 700;
-  letter-spacing: 0.25em;
-  color: var(--clr-text-muted);
-  transition: color 0.3s ease;
+  font-family: var(--ff-sans);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--clr-ink-muted);
+  transition: color 0.18s var(--ease-expo);
 }
 
 .honorItem:hover .honorText {
-  color: #fff;
+  color: var(--clr-ink);
 }
 
 @keyframes marqueeScroll {

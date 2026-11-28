@@ -2,20 +2,7 @@
   position: relative;
   z-index: 5;
   background-color: var(--clr-bg);
+  color: var(--clr-ink);
   min-height: 100vh;
-  overflow: hidden;
-}
-
-.ambientGlow {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 600px;
-  height: 600px;
-  border-radius: 50%;
-  background: radial-gradient(circle at center, rgba(212, 175, 55, 0.05) 0%, rgba(104, 30, 46, 0.04) 40%, transparent 70%);
-  pointer-events: none;
-  z-index: 1;
-  transition: opacity 0.3s ease;
-  will-change: transform;
+  overflow-x: clip;
 }

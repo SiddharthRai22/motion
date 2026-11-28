@@ -1,71 +1,81 @@
 import React, { useEffect, useState } from 'react'
+import { useMagnetic } from '../../hooks/useMagnetic'
 import styles from './Navbar.module.css'
 
 const NAV_LINKS = [
-  { label: 'SELECTED WORK', href: '#work' },
-  { label: 'PHILOSOPHY', href: '#about' },
-  { label: 'CAPABILITIES', href: '#services' },
-  { label: 'INQUIRE', href: '#contact' },
+  { label: 'Work', href: '#work' },
+  { label: 'Introduction', href: '#introduction' },
+  { label: 'Services', href: '#services' },
+  { label: 'About', href: '#experience' },
+  { label: 'Contact', href: '#contact' },
 ]
 
 export default function Navbar() {
-  const [isScrolled, setIsScrolled] = useState(false)
+  const [isVisible, setIsVisible] = useState(false)
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const ctaRef = useMagnetic(0.2)
 
   useEffect(() => {
-    const onScroll = () => {
-      setIsScrolled(window.scrollY > 40)
+    const checkVisibility = () => {
+      const portfolioRoot = document.getElementById('portfolio-root')
+      if (!portfolioRoot) {
+        setIsVisible(window.scrollY > 100)
+        return
+      }
+      const rect = portfolioRoot.getBoundingClientRect()
+      setIsVisible(rect.top <= 110)
     }
-    window.addEventListener('scroll', onScroll, { passive: true })
-    return () => window.removeEventListener('scroll', onScroll)
+
+    checkVisibility()
+    window.addEventListener('scroll', checkVisibility, { passive: true })
+    window.addEventListener('resize', checkVisibility, { passive: true })
+    return () => {
+      window.removeEventListener('scroll', checkVisibility)
+      window.removeEventListener('resize', checkVisibility)
+    }
   }, [])
 
   return (
-    <header className={`${styles.header} ${isScrolled ? styles.headerScrolled : ''}`}>
+    <header
+      className={`${styles.header} ${isVisible ? styles.headerVisible : styles.headerHidden}`}
+      aria-hidden={!isVisible}
+    >
       <div className={styles.navInner}>
-        {/* Brand */}
+        {/* Left: Brand Wordmark */}
         <a href="#hero" className={styles.brand}>
-          <span className={styles.brandSymbol}>◈</span>
-          <span className={styles.brandName}>STUDIO</span>
+          STUDIO<span className={styles.brandDot} aria-hidden="true">.</span>
         </a>
 
-        {/* Live Availability Status */}
-        <div className={styles.statusPill}>
-          <span className={styles.statusDot} />
-          <span className={styles.statusText}>COMMISSIONS OPEN · 2025</span>
+        {/* Right: Navigation Links + Premium Contact CTA */}
+        <div className={styles.rightCluster}>
+          <nav className={styles.desktopNav} aria-label="Primary">
+            {NAV_LINKS.map((link) => (
+              <a key={link.label} href={link.href} className={styles.navLink}>
+                <span>{link.label}</span>
+              </a>
+            ))}
+          </nav>
+
+          <a ref={ctaRef} href="#contact" className={styles.ctaButton}>
+            Start a Project
+          </a>
+
+          <button
+            type="button"
+            className={`${styles.mobileToggle} ${mobileMenuOpen ? styles.mobileToggleActive : ''}`}
+            onClick={() => setMobileMenuOpen((prev) => !prev)}
+            aria-label="Toggle navigation menu"
+            aria-expanded={mobileMenuOpen}
+          >
+            <span />
+            <span />
+          </button>
         </div>
-
-        {/* Desktop Navigation */}
-        <nav className={styles.desktopNav}>
-          {NAV_LINKS.map((link) => (
-            <a key={link.label} href={link.href} className={styles.navLink}>
-              {link.label}
-            </a>
-          ))}
-        </nav>
-
-        {/* Action Button */}
-        <a href="#contact" className={styles.ctaButton}>
-          <span>GET IN TOUCH</span>
-          <svg width="10" height="10" viewBox="0 0 10 10" fill="none">
-            <path d="M1 9L9 1M9 1H3M9 1V7" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round"/>
-          </svg>
-        </a>
-
-        {/* Mobile Hamburger Toggle */}
-        <button
-          className={`${styles.mobileToggle} ${mobileMenuOpen ? styles.mobileToggleActive : ''}`}
-          onClick={() => setMobileMenuOpen((prev) => !prev)}
-          aria-label="Toggle navigation menu"
-        >
-          <span />
-          <span />
-        </button>
       </div>
 
-      {/* Mobile Menu Drawer */}
+      {/* Mobile Drawer */}
       <div className={`${styles.mobileDrawer} ${mobileMenuOpen ? styles.mobileDrawerOpen : ''}`}>
-        <div className={styles.mobileNavLinks}>
+        <nav className={styles.mobileNavLinks} aria-label="Mobile navigation">
           {NAV_LINKS.map((link) => (
             <a
               key={link.label}
@@ -81,9 +91,9 @@ export default function Navbar() {
             className={styles.mobileCta}
             onClick={() => setMobileMenuOpen(false)}
           >
-            START A PROJECT ↗
+            Start a Project
           </a>
-        </div>
+        </nav>
       </div>
     </header>
   )

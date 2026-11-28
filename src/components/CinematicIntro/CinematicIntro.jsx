@@ -8,7 +8,7 @@ gsap.registerPlugin(ScrollTrigger)
 const TOTAL_FRAMES = 300
 const FRAME_PREFIX = '/frames/ezgif-frame-'
 const FRAME_EXT = '.jpg'
-const SCROLL_DISTANCE = 5 // Viewport heights for the cinematic sequence
+const SCROLL_DISTANCE = 4.2 // Viewport heights for smooth scrubbed sequence
 
 const padNumber = (n) => String(n).padStart(3, '0')
 const getFrameSrc = (index) => `${FRAME_PREFIX}${padNumber(index + 1)}${FRAME_EXT}`
@@ -17,50 +17,65 @@ export default function CinematicIntro() {
   const containerRef = useRef(null)
   const canvasRef = useRef(null)
   const imagesRef = useRef(new Array(TOTAL_FRAMES))
+  const progressBarRef = useRef(null)
 
   const targetFrameRef = useRef(0)
   const drawnFrameRef = useRef(-1)
-  const rafRef = useRef(null)
+  const hasStartedRef = useRef(false)
   const ctxRef = useRef(null)
   const dprRef = useRef(1)
   const dimsRef = useRef({ width: 0, height: 0 })
 
+  const [isFirstFrameReady, setIsFirstFrameReady] = useState(false)
   const [loadingProgress, setLoadingProgress] = useState(0)
-  const [isLoaded, setIsLoaded] = useState(false)
   const [hasStarted, setHasStarted] = useState(false)
 
-  // ── High Performance Canvas Drawing (No Blanking) ────────────────────────
-  const drawFrame = useCallback((frameIdx) => {
-    const ctx = ctxRef.current
-    if (!ctx) return
+  // Find nearest decoded frame if user scrubs ahead of background download
+  const findBestAvailableFrame = useCallback((desiredIdx) => {
+    const images = imagesRef.current
+    const clamped = Math.max(0, Math.min(TOTAL_FRAMES - 1, desiredIdx))
+    const exact = images[clamped]
+    if (exact && exact.complete && exact.naturalWidth > 0) return exact
 
-    const clampedIdx = Math.max(0, Math.min(TOTAL_FRAMES - 1, frameIdx))
-    const img = imagesRef.current[clampedIdx]
-
-    // Only draw if image is valid and decoded
-    if (!img || !img.complete || img.naturalWidth === 0) return
-
-    const { width, height } = dimsRef.current
-    const dpr = dprRef.current
-    const cw = width * dpr
-    const ch = height * dpr
-    const iw = img.naturalWidth
-    const ih = img.naturalHeight
-
-    if (!cw || !ch || !iw || !ih) return
-
-    // Precise cover-fit calculation
-    const scale = Math.max(cw / iw, ch / ih)
-    const sw = iw * scale
-    const sh = ih * scale
-    const sx = (cw - sw) / 2
-    const sy = (ch - sh) / 2
-
-    // Draw directly over previous contents (zero black flicker)
-    ctx.drawImage(img, sx, sy, sw, sh)
+    for (let offset = 1; offset <= 24; offset++) {
+      const prev = images[clamped - offset]
+      if (prev && prev.complete && prev.naturalWidth > 0) return prev
+      const next = images[clamped + offset]
+      if (next && next.complete && next.naturalWidth > 0) return next
+    }
+    return images[0]
   }, [])
 
-  // ── Responsive Resize Handler with DPR ────────────────────────────────────
+  // High-performance canvas drawing without black flicker
+  const drawFrame = useCallback(
+    (frameIdx) => {
+      const ctx = ctxRef.current
+      if (!ctx) return
+
+      const img = findBestAvailableFrame(frameIdx)
+      if (!img || !img.complete || img.naturalWidth === 0) return
+
+      const { width, height } = dimsRef.current
+      const dpr = dprRef.current
+      const cw = width * dpr
+      const ch = height * dpr
+      const iw = img.naturalWidth
+      const ih = img.naturalHeight
+
+      if (!cw || !ch || !iw || !ih) return
+
+      const scale = Math.max(cw / iw, ch / ih)
+      const sw = iw * scale
+      const sh = ih * scale
+      const sx = (cw - sw) / 2
+      const sy = (ch - sh) / 2
+
+      ctx.drawImage(img, sx, sy, sw, sh)
+    },
+    [findBestAvailableFrame]
+  )
+
+  // Responsive resize handler with DPR scaling
   const handleResize = useCallback(() => {
     const canvas = canvasRef.current
     if (!canvas) return
@@ -78,19 +93,15 @@ export default function CinematicIntro() {
     canvas.style.height = `${h}px`
 
     const ctx = canvas.getContext('2d', { alpha: false, willReadFrequently: false })
+    if (!ctx) return
     ctx.imageSmoothingEnabled = true
     ctx.imageSmoothingQuality = 'high'
     ctxRef.current = ctx
 
-    // Immediately re-render current frame after resize
-    if (drawnFrameRef.current >= 0) {
-      drawFrame(drawnFrameRef.current)
-    } else {
-      drawFrame(0)
-    }
+    drawFrame(drawnFrameRef.current >= 0 ? drawnFrameRef.current : 0)
   }, [drawFrame])
 
-  // ── Preload ALL 300 Frames with Controlled Concurrency ────────────────────
+  // Stream frames: unlock immediately on Frame 0, load remainder in background
   useEffect(() => {
     let isCancelled = false
     handleResize()
@@ -100,8 +111,12 @@ export default function CinematicIntro() {
     imagesRef.current = images
     let loadedCount = 0
 
-    // Load in concurrent batches to avoid saturating browser network sockets
-    const BATCH_SIZE = 16
+    // Safety unlock so slow networks never stall the entrance
+    const safetyTimer = setTimeout(() => {
+      if (!isCancelled) setIsFirstFrameReady(true)
+    }, 1200)
+
+    const BATCH_SIZE = 12
     let currentIndex = 0
 
     const loadNext = () => {
@@ -110,67 +125,70 @@ export default function CinematicIntro() {
       const idx = currentIndex++
       const img = new Image()
 
-      const onImageLoaded = () => {
+      const onDone = () => {
         if (isCancelled) return
         loadedCount++
-        const pct = Math.floor((loadedCount / TOTAL_FRAMES) * 100)
-        setLoadingProgress(pct)
+        setLoadingProgress(Math.floor((loadedCount / TOTAL_FRAMES) * 100))
 
-        // Draw frame 0 as soon as it is available
         if (idx === 0) {
+          clearTimeout(safetyTimer)
           drawFrame(0)
+          drawnFrameRef.current = 0
+          setIsFirstFrameReady(true)
         }
 
-        if (loadedCount >= TOTAL_FRAMES) {
-          setIsLoaded(true)
-          drawFrame(0)
-        } else {
+        if (loadedCount < TOTAL_FRAMES) {
           loadNext()
         }
       }
 
-      img.onload = onImageLoaded
-      img.onerror = () => {
-        console.warn(`Frame ${idx + 1} failed to load, continuing...`)
-        onImageLoaded()
-      }
+      img.onload = onDone
+      img.onerror = onDone
       img.src = getFrameSrc(idx)
       images[idx] = img
     }
 
-    // Start initial batch
-    for (let i = 0; i < BATCH_SIZE; i++) {
+    // Prioritize Frame 0 first, then batch remaining frames
+    loadNext()
+    for (let i = 1; i < BATCH_SIZE; i++) {
       loadNext()
     }
 
     return () => {
       isCancelled = true
+      clearTimeout(safetyTimer)
       window.removeEventListener('resize', handleResize)
     }
   }, [handleResize, drawFrame])
 
-  // ── Continuous Dedicated Render Loop (Guarantees zero dropped draws) ──────
+  // Dedicated 60fps render & HUD update loop (zero React state thrash)
   useEffect(() => {
     let animId
 
     const renderLoop = () => {
-      if (targetFrameRef.current !== drawnFrameRef.current) {
-        drawFrame(targetFrameRef.current)
-        drawnFrameRef.current = targetFrameRef.current
+      const target = targetFrameRef.current
+      if (target !== drawnFrameRef.current) {
+        drawFrame(target)
+        drawnFrameRef.current = target
+
+        if (progressBarRef.current) {
+          const pct = (target / (TOTAL_FRAMES - 1)) * 100
+          progressBarRef.current.style.transform = `scaleX(${pct / 100})`
+        }
       }
       animId = requestAnimationFrame(renderLoop)
     }
 
     animId = requestAnimationFrame(renderLoop)
-
-    return () => {
-      cancelAnimationFrame(animId)
-    }
+    return () => cancelAnimationFrame(animId)
   }, [drawFrame])
 
-  // ── GSAP ScrollTrigger Integration ────────────────────────────────────────
+  // GSAP ScrollTrigger — never depends on `hasStarted` so it never resets mid-scroll
   useEffect(() => {
-    if (!isLoaded || !containerRef.current) return
+    if (!isFirstFrameReady || !containerRef.current) return
+
+    const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    if (prefersReducedMotion) return
 
     const proxy = { frame: 0 }
 
@@ -180,19 +198,23 @@ export default function CinematicIntro() {
       scrollTrigger: {
         trigger: containerRef.current,
         start: 'top top',
-        end: `+=${window.innerHeight * SCROLL_DISTANCE}`,
+        end: () => `+=${window.innerHeight * SCROLL_DISTANCE}`,
         pin: true,
-        scrub: 0.6,
+        scrub: 0.45,
         anticipatePin: 1,
+        invalidateOnRefresh: true,
         onUpdate: () => {
           const idx = Math.min(TOTAL_FRAMES - 1, Math.max(0, Math.round(proxy.frame)))
           targetFrameRef.current = idx
 
-          if (idx > 5 && !hasStarted) {
+          if (idx > 4 && !hasStartedRef.current) {
+            hasStartedRef.current = true
             setHasStarted(true)
+          } else if (idx <= 2 && hasStartedRef.current) {
+            hasStartedRef.current = false
+            setHasStarted(false)
           }
         },
-        // Boundary guarantees — prevent black screen when leaving or re-entering
         onLeave: () => {
           targetFrameRef.current = TOTAL_FRAMES - 1
           drawFrame(TOTAL_FRAMES - 1)
@@ -205,12 +227,10 @@ export default function CinematicIntro() {
           targetFrameRef.current = TOTAL_FRAMES - 1
           drawFrame(TOTAL_FRAMES - 1)
         },
-        onEnter: () => {
-          targetFrameRef.current = 0
-          drawFrame(0)
-        },
       },
     })
+
+    ScrollTrigger.refresh()
 
     return () => {
       tween.kill()
@@ -220,59 +240,46 @@ export default function CinematicIntro() {
         }
       })
     }
-  }, [isLoaded, drawFrame, hasStarted])
+  }, [isFirstFrameReady, drawFrame])
 
   return (
-    <section ref={containerRef} className={styles.introContainer}>
-      {/* Canvas */}
+    <section
+      ref={containerRef}
+      className={styles.introContainer}
+      aria-label="Interactive motion reel introduction"
+    >
       <canvas ref={canvasRef} className={styles.canvas} />
 
-      {/* Cinematic Vignette Overlay */}
-      <div className={styles.vignette} />
+      {/* Measured contrast scrim for bottom scroll prompt */}
+      <div className={styles.bottomScrim} aria-hidden="true" />
 
-      {/* Interactive Top HUD */}
-      {isLoaded && (
-        <div className={styles.hudTop}>
-          <div className={styles.hudBadge}>
-            <span className={styles.hudDot} />
-            <span>CINEMATIC INTRO</span>
-          </div>
-          <div className={styles.hudFrameIndicator}>
-            FRAME {padNumber(Math.max(1, targetFrameRef.current + 1))} / {TOTAL_FRAMES}
-          </div>
-        </div>
-      )}
-
-      {/* Scroll Down Prompt */}
-      {isLoaded && !hasStarted && (
-        <div className={styles.scrollPrompt}>
-          <div className={styles.scrollMouse}>
-            <div className={styles.scrollWheel} />
-          </div>
-          <span className={styles.scrollLabel}>SCROLL TO ENTER</span>
-          <div className={styles.scrollLine} />
-        </div>
-      )}
-
-      {/* Preloading Screen */}
+      {/* Scroll Prompt (fades gracefully once scrubbing begins) */}
       <div
-        className={`${styles.loaderOverlay} ${isLoaded ? styles.loaderHidden : ''}`}
-        aria-hidden={isLoaded}
+        className={`${styles.scrollPrompt} ${hasStarted ? styles.scrollPromptHidden : ''}`}
+        aria-hidden={hasStarted}
+      >
+        <span className={styles.scrollLabel}>SCROLL</span>
+        <div className={styles.scrollLine} />
+      </div>
+
+      {/* Bottom Scrub Progress Track */}
+      <div className={styles.scrubTrack} aria-hidden="true">
+        <div ref={progressBarRef} className={styles.scrubFill} />
+      </div>
+
+      {/* Brief Initial Frame-0 Veil */}
+      <div
+        className={`${styles.loaderOverlay} ${isFirstFrameReady ? styles.loaderHidden : ''}`}
+        aria-hidden={isFirstFrameReady}
       >
         <div className={styles.loaderContent}>
-          <div className={styles.loaderEye}>CREATIVE PORTFOLIO EXPERIENCE</div>
+          <span className={styles.loaderEye}>Creative Direction &amp; Motion</span>
           <h1 className={styles.loaderBrand}>STUDIO</h1>
-
           <div className={styles.loaderBarContainer}>
             <div
               className={styles.loaderBarFill}
-              style={{ width: `${loadingProgress}%` }}
+              style={{ width: `${Math.max(12, loadingProgress)}%` }}
             />
-          </div>
-
-          <div className={styles.loaderStatus}>
-            <span>PREPARING ASSETS</span>
-            <span className={styles.loaderPercent}>{loadingProgress}%</span>
           </div>
         </div>
       </div>
